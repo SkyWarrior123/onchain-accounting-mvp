@@ -89,6 +89,17 @@ The demo uses Ethereum mainnet-style token addresses and ETH gas accounting. The
 
 Clone or download the repository, then run these commands from its root:
 
+### Virtual Env
+From project root:
+```bash
+python3 -m venv .venv
+```
+
+* Activate it:
+```bash
+source .venv/bin/activate
+```
+
 ```bash
 # Run the complete demo: initialize, import, reconcile and report
 python -m onchain_accounting demo
