@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 
-import sqllite3
+import sqlite3
 from contextlib import contextmanager
 from typing import Iterator
 from pathlib import Path
@@ -70,18 +70,18 @@ CREATE INDEX IF NOT EXISTS idx_reconciliation_status ON reconciliation_results(s
 """
 
 
-def connect(db_path: str | Path) -> sqllite3.Connection:
+def connect(db_path: str | Path) -> sqlite3.Connection:
     """Connect to the SQLite database and initialize schema if needed."""
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqllite3.connect(path)
-    conn.row_factory = sqllite3.Row
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
     return conn
 
 
 @contextmanager
-def session(db_path: str | Path) -> Iterator[sqllite3.Connection]:
+def session(db_path: str | Path) -> Iterator[sqlite3.Connection]:
     """Context manager for database session."""
     conn = connect(db_path)
     try:
