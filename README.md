@@ -242,7 +242,49 @@ The synthetic fixtures intentionally contain successful, failed, matched, mismat
 - `$4,500.00` illustrative sell-side volume for matched trades;
 - `$4.00` illustrative recorded fees.
 
-The exact gas result is also reported by the CLI. All values are synthetic test data, not live protocol statistics or current market prices.
+```sh
+(.venv) Xi@X onchain-accounting-mvp % python -m onchain_accounting demo      
+Imported  3 settlements from settlements.csv
+Imported  5 indexed trades from indexed_trades.csv
+Imported  5 onchain trades from onchain_trades.csv
+Imported  3 prices from token_prices.csv
+
+Reconciliation completed:
+{
+  "MATCHED": 2,
+  "SETTLEMENT_FAILED": 1,
+  "MISMATCH": 1,
+  "MISSING_ONCHAIN_TRADE": 1,
+  "MISSING_INDEXED_TRADE": 1
+}
+
+On-Chain Accounting — MVP Report
+===========================================
+Settlement transactions : 3
+Successful settlements  : 2
+Failed settlements      : 1
+Indexed trades          : 5
+On-chain trade events   : 5
+Matched trades          : 2
+Settled volume (USD)    : $4500.00
+Recorded fees (USD)     : $4.00
+Gas spent               : 0.00914500 ETH
+Gas value (USD)         : $32.01
+
+Reconciliation results
+-----------------------
+MATCHED                      2
+MISMATCH                     1
+MISSING_INDEXED_TRADE        1
+MISSING_ONCHAIN_TRADE        1
+SETTLEMENT_FAILED            1
+
+Executor volume (USD)
+--------------------
+0x1111111111111111111111111111111111111111: $4500.00
+
+Note: USD amounts use the single reference price supplied for each token; this is a demo valuation, not historical market pricing.
+```
 
 ## Tests and automation
 
