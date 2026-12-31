@@ -1,0 +1,4 @@
+token_address,symbol,price_usd,observed_at,source
+0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2,WETH,3500.00,2026-12-20T12:00:00Z,synthetic-demo-reference
+0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48,USDC,1.00,2026-12-20T12:00:00Z,synthetic-demo-reference
+native:eth,ETH,3500.00,2026-12-20T12:00:00Z,synthetic-demo-reference

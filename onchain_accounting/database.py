@@ -1,10 +1,10 @@
-from __future__ import annotations
 
+from __future__ import annotations
 
 import sqlite3
 from contextlib import contextmanager
-from typing import Iterator
 from pathlib import Path
+from typing import Iterator
 
 
 SCHEMA = """
@@ -14,11 +14,12 @@ CREATE TABLE IF NOT EXISTS settlements (
     tx_hash TEXT PRIMARY KEY,
     chain_id INTEGER NOT NULL,
     block_number INTEGER NOT NULL,
-    block_timestamp INTEGER NOT NULL,
-    executor_address TEXT NOT NULL,
-    status TEXT NOT NULL CHECK (status IN ('success', 'failed', 'unknown')),
+    block_timestamp TEXT NOT NULL,
+    executor_address TEXT,
+    status TEXT NOT NULL
+        CHECK (status IN ('success', 'failed', 'unknown')),
     gas_used TEXT NOT NULL,
-    effective_gas_price_wei TEXT NOT NULL,
+    effective_gas_price_wei TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS indexed_trades (
@@ -64,26 +65,34 @@ CREATE TABLE IF NOT EXISTS reconciliation_results (
     PRIMARY KEY (tx_hash, trade_id)
 );
 
-CREATE INDEX IF NOT EXISTS idx_settlements_block ON settlements(block_number);
-CREATE INDEX IF NOT EXISTS idx_indexed_trades_order ON indexed_trades(trade_id);
-CREATE INDEX IF NOT EXISTS idx_reconciliation_status ON reconciliation_results(status);
+CREATE INDEX IF NOT EXISTS idx_settlements_block
+    ON settlements(block_number);
+
+CREATE INDEX IF NOT EXISTS idx_indexed_trades_order
+    ON indexed_trades(trade_id);
+
+CREATE INDEX IF NOT EXISTS idx_reconciliation_status
+    ON reconciliation_results(status);
 """
 
 
 def connect(db_path: str | Path) -> sqlite3.Connection:
-    """Connect to the SQLite database and initialize schema if needed."""
+    """Create and return a SQLite connection."""
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
+
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.execute("PRAGMA foreign_keys = ON")
+
     return conn
 
 
 @contextmanager
 def session(db_path: str | Path) -> Iterator[sqlite3.Connection]:
-    """Context manager for database session."""
+    """Manage a database connection with automatic commit/rollback."""
     conn = connect(db_path)
+
     try:
         with conn:
             yield conn
@@ -95,4 +104,3 @@ def init_db(db_path: str | Path) -> None:
     """Initialize the database schema."""
     with session(db_path) as conn:
         conn.executescript(SCHEMA)
-
